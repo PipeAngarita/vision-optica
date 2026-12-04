@@ -1,0 +1,52 @@
+/* MagmaSoft VISION — estilos compartidos (login, dashboard, pedidos, notificaciones) */
+:root{--navy:#0f2744;--blue:#1d5fa8;--sky:#3b8fe8;--frost:#e8f2fc;--gold:#c9a84c;--sidebar-w:210px;}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0;}
+body{background:#f0f4f9;min-height:100vh;display:flex;}
+
+.sidebar{width:var(--sidebar-w);background:var(--navy);min-height:100vh;position:fixed;padding:20px 0;}
+.sidebar-logo{color:#fff;font-weight:700;font-size:20px;padding:0 20px 24px;}
+.nav-item{display:block;color:rgba(255,255,255,.6);padding:12px 20px;text-decoration:none;font-size:14px;}
+.nav-item:hover,.nav-item.active{background:rgba(59,143,232,.2);color:#fff;}
+
+.content{margin-left:var(--sidebar-w);padding:28px 36px;flex:1;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+h1{color:var(--navy);font-size:22px;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:#fff;border-radius:10px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(15,39,68,.06);}
+.stat-value{display:block;font-size:26px;font-weight:700;color:var(--blue);}
+
+.card{background:#fff;border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(15,39,68,.06);}
+.card h2{color:var(--navy);font-size:16px;margin-bottom:14px;}
+
+label{display:block;font-size:11px;text-transform:uppercase;color:#666;margin:12px 0 4px;font-weight:600;}
+input,select{width:100%;padding:9px 12px;border:1px solid #d0d7de;border-radius:8px;font-size:14px;}
+.btn-primary{margin-top:16px;padding:11px 20px;background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;}
+.btn-mini{padding:5px 10px;font-size:12px;background:var(--frost);color:var(--blue);border:none;border-radius:6px;text-decoration:none;cursor:pointer;}
+
+table{width:100%;border-collapse:collapse;margin-top:6px;}
+th{text-align:left;font-size:11px;text-transform:uppercase;color:#888;padding:8px 6px;border-bottom:1px solid #eee;}
+td{padding:10px 6px;border-bottom:1px solid #f1f1f1;font-size:13.5px;}
+
+.badge{padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--frost);color:var(--blue);}
+.badge-EN_PROCESO{background:#fdf0dd;color:#b5651d;}
+.badge-LISTO{background:#e6f6ec;color:#1a7f37;}
+.badge-ENTREGADO{background:var(--frost);color:var(--blue);}
+
+.alerta-error{background:#fdecec;color:#c0392b;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13.5px;}
+
+/* Login especifico */
+body:has(.card:only-child){align-items:center;justify-content:center;}
+.card:only-child{max-width:380px;margin:auto;text-align:center;}
+.card:only-child h1{color:var(--navy);font-size:28px;}
+.tagline{color:#888;font-size:13px;margin-bottom:20px;}
+
+/* Filtros en pantalla */
+.filtros{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap;}
+.filtros a{padding:6px 14px;border-radius:20px;font-size:12.5px;text-decoration:none;background:var(--frost);color:var(--blue);font-weight:600;}
+.filtros a.activo{background:var(--blue);color:#fff;}
+.btn-sec{display:inline-block;margin-top:16px;margin-left:8px;padding:10px 18px;border-radius:8px;background:var(--frost);color:var(--blue);text-decoration:none;font-weight:600;font-size:14px;}
+.alerta-ok{background:#e6f6ec;color:#1a7f37;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13.5px;}
+
+form.inline{display:inline;}
+.btn-link{display:inline-block;text-decoration:none;}

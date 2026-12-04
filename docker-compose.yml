@@ -1,0 +1,35 @@
+# Levanta VISION con su base de datos:  docker compose up --build
+# Antes: copia .env.example como .env y cambia las claves.
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${VISION_DB_ROOT_CLAVE:?defina VISION_DB_ROOT_CLAVE en .env}
+      MARIADB_DATABASE: magmasoft_vision
+      MARIADB_USER: magmasoft
+      MARIADB_PASSWORD: ${VISION_DB_CLAVE:?defina VISION_DB_CLAVE en .env}
+    volumes:
+      - vision-datos:/var/lib/mysql
+      - ./backend-web/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: ./backend-web
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      VISION_DB_URL: jdbc:mariadb://db:3306/magmasoft_vision?characterEncoding=UTF-8
+      VISION_DB_USUARIO: magmasoft
+      VISION_DB_CLAVE: ${VISION_DB_CLAVE}
+      VISION_ADMIN_CLAVE: ${VISION_ADMIN_CLAVE:?defina VISION_ADMIN_CLAVE en .env}
+      VISION_EMPLEADO_CLAVE: ${VISION_EMPLEADO_CLAVE:?defina VISION_EMPLEADO_CLAVE en .env}
+    ports:
+      - "8080:8080"
+
+volumes:
+  vision-datos:

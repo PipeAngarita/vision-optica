@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-web
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root-ci
+          MARIADB_DATABASE: magmasoft_vision
+          MARIADB_USER: magmasoft
+          MARIADB_PASSWORD: clave-ci
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+          cache: maven
+      - name: Crear esquema de base de datos
+        working-directory: .
+        run: mysql -h127.0.0.1 -uroot -proot-ci < backend-web/src/main/resources/schema.sql
+      - name: Compilar y probar
+        env:
+          VISION_DB_URL: jdbc:mariadb://127.0.0.1:3306/magmasoft_vision?characterEncoding=UTF-8
+          VISION_DB_CLAVE: clave-ci
+        run: mvn -B verify
+      - name: Guardar el paquete WAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: vision-web
+          path: backend-web/target/vision-web.war

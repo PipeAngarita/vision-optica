@@ -1,0 +1,20 @@
+# Maven / compilados
+target/
+*.class
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Secretos y entorno local (nunca se suben)
+.env
+*.local
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
